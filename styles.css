@@ -1,87 +1,119 @@
-/* Global Styles */
 body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background-color: #f7f7f7;
-  color: #333;
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    color: #333;
+}
+
+header {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255,255,255,0.9);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .navbar {
-  background-color: #333;
-  color: #fff;
-  padding: 1rem;
-  text-align: center;
+    display: flex;
+    justify-content: center;
+    background: #4A90E2;
+    padding: 1rem;
 }
 
-/* Container Layout */
-.container {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  padding: 2rem;
+.navbar a {
+    color: white;
+    margin: 0 1rem;
+    text-decoration: none;
+    font-weight: 600;
 }
 
-.form-section,
-.todo-section {
-  background: #fff;
-  padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+.navbar a:hover {
+    text-decoration: underline;
 }
 
-/* Form Styles */
-form label {
-  display: block;
-  margin-bottom: 1rem;
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
 }
 
-input[type="text"],
-input[type="email"],
-textarea {
-  width: 100%;
-  padding: 0.5rem;
-  margin-top: 0.3rem;
-  border: 1px solid #ccc;
-  border-radius: 4px;
+section {
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
-button {
-  background-color: #007BFF;
-  color: white;
-  padding: 0.6rem 1.2rem;
-  border: none;
-  border-radius: 4px;
-  cursor: pointer;
+form input, form textarea {
+    width: 100%;
+    padding: 0.8rem;
+    margin: 0.5rem 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
 }
 
-button:hover {
-  background-color: #0056b3;
+form button {
+    padding: 0.8rem 1.2rem;
+    background: #4A90E2;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
-.error {
-  color: red;
-  margin-top: 0.5rem;
+form button:hover {
+    background: #357ABD;
 }
 
-/* To-Do List Styles */
-#taskList {
-  list-style: none;
-  padding: 0;
-  margin-top: 1rem;
+.todo-section input {
+    padding: 0.8rem;
+    width: calc(100% - 100px);
+    margin-bottom: 1rem;
 }
 
-#taskList li {
-  background-color: #e9e9e9;
-  padding: 0.5rem;
-  margin-bottom: 0.5rem;
-  display: flex;
-  justify-content: space-between;
-  border-radius: 4px;
+#addBtn {
+    padding: 0.8rem;
+    background: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
 }
 
-/* Responsive Design */
-@media (max-width: 768px) {
-  .container {
-    grid-template-columns: 1fr;
-  }
+#addBtn:hover {
+    background: darkgreen;
+}
+
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background: #f1f1f1;
+    padding: 0.8rem;
+    margin: 0.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 5px;
+}
+
+li button {
+    background: red;
+    color: white;
+    border: none;
+    padding: 0.4rem 0.6rem;
+    cursor: pointer;
+    border-radius: 3px;
+}
+
+li button:hover {
+    background: darkred;
+}
+
+footer {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(255,255,255,0.9);
+    margin-top: 2rem;
 }

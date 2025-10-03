@@ -1,54 +1,49 @@
+// Form Validation
+document.getElementById("myForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const formMsg = document.getElementById("formMsg");
 
-document.getElementById('contactForm').addEventListener('submit', function (e) {
-  e.preventDefault();
-
-  const name = document.getElementById('name').value.trim();
-  const email = document.getElementById('email').value.trim();
-  const message = document.getElementById('message').value.trim();
-  const errorElement = document.getElementById('formError');
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  if (!name || !email || !message) {
-    errorElement.textContent = 'All fields are required.';
-    return;
-  }
-
-  if (!emailRegex.test(email)) {
-    errorElement.textContent = 'Please enter a valid email.';
-    return;
-  }
-
-  errorElement.textContent = '';
-  alert('Form submitted successfully!');
-  this.reset(); 
+    if(name === "" || email === "" || message === "") {
+        formMsg.style.color = "red";
+        formMsg.innerText = "Please fill in all fields.";
+    } else if(!validateEmail(email)) {
+        formMsg.style.color = "red";
+        formMsg.innerText = "Please enter a valid email.";
+    } else {
+        formMsg.style.color = "green";
+        formMsg.innerText = "Form submitted successfully!";
+        document.getElementById("myForm").reset();
+    }
 });
 
-// To-Do List Logic
-document.getElementById('addTaskBtn').addEventListener('click', function () {
-  const taskInput = document.getElementById('taskInput');
-  const taskText = taskInput.value.trim();
+function validateEmail(email) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(email.toLowerCase());
+}
 
-  if (taskText === '') return;
+// To-Do List Functionality
+document.getElementById("addBtn").addEventListener("click", function() {
+    const taskInput = document.getElementById("todoInput");
+    const taskText = taskInput.value.trim();
 
-  const li = document.createElement('li');
-  li.textContent = taskText;
+    if(taskText === "") {
+        alert("Please enter a task!");
+        return;
+    }
 
-  const deleteBtn = document.createElement('button');
-  deleteBtn.textContent = 'Delete';
-  deleteBtn.style.marginLeft = '1rem';
-  deleteBtn.style.backgroundColor = 'red';
-  deleteBtn.style.color = 'white';
-  deleteBtn.style.border = 'none';
-  deleteBtn.style.padding = '0.3rem 0.6rem';
-  deleteBtn.style.cursor = 'pointer';
+    const li = document.createElement("li");
+    li.innerText = taskText;
 
-  deleteBtn.addEventListener('click', () => {
-    li.remove();
-  });
+    const deleteBtn = document.createElement("button");
+    deleteBtn.innerText = "Delete";
+    deleteBtn.addEventListener("click", function() {
+        li.remove();
+    });
 
-  li.appendChild(deleteBtn);
-  document.getElementById('taskList').appendChild(li);
-
-  taskInput.value = ''; 
+    li.appendChild(deleteBtn);
+    document.getElementById("todoItems").appendChild(li);
+    taskInput.value = "";
 });
